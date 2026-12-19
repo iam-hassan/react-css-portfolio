@@ -1,204 +1,112 @@
-# Portfolio Website (Full Stack)
+# Portfolio Website — Full Stack
 
-A full-stack personal portfolio website with React frontend and Node.js/Express backend.
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![MUI](https://img.shields.io/badge/MUI-v5-007FFF?logo=mui&logoColor=white)
+![Express](https://img.shields.io/badge/Express-API-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
+
+A full-stack personal portfolio with a React + Material UI front end and an Express/MongoDB API. All portfolio content — projects, skills, experience, and education — is served from the backend so the site can be updated without touching the UI code.
 
 ## Features
 
-- **Full Stack Application**: React frontend with Node.js/Express backend
-- **RESTful API**: Backend provides API endpoints for all portfolio data
-- **MongoDB Database**: Data stored in MongoDB using Mongoose
-- **Component-Based Architecture**: Well-structured components for better maintainability
-- **Dynamic Routing**: Implemented with React Router DOM v6
-- **Responsive Design**: Mobile-friendly layout that adapts to all screen sizes
-- **Material UI Components**: Uses MUI v5 for consistent UI elements
-- **Dark/Light Theme**: Toggle between dark and light modes
-- **Form Validation**: Contact form with validation using Yup
-- **Context API**: Used for managing page titles and theme
-- **Lazy Loading**: For improved performance
+- **Six content pages:** Home, Projects, Skills, Experience, Education, and Contact.
+- **REST API** with dedicated routes, controllers, and Mongoose models for each content type.
+- **Contact form** with client-side validation (Yup) and toast feedback.
+- **Dark / light theme toggle** persisted through React Context.
+- **Page titles** managed via a `PageTitleContext`.
+- **Responsive layout** with a collapsible side navigation and mobile-friendly sections.
+- **Lazy-loaded routes** and a component-based structure.
+- **Graceful dev fallback** — the root `server.js` keeps running with in-memory storage if MongoDB is unreachable.
 
-## Screenshots
+## Tech stack
 
-### Home Page
-![Home Page](screenshots/home.png)
+| Layer | Tools |
+| --- | --- |
+| Frontend | React, React Router v6, Material UI v5, Emotion, Axios, Yup |
+| Backend | Node.js, Express, Mongoose, dotenv, CORS |
+| Database | MongoDB |
 
-### Projects Page
-![Projects Page](screenshots/projects.png)
+## Getting started
 
-### Mobile View
-![Mobile View](screenshots/mobile.png)
+### 1. Backend
 
-## Project Structure
-
-### Frontend (React)
-```
-src/
-├── App.js                # Main application component
-├── index.js              # Entry point
-├── index.css             # Global CSS
-├── components/           # Reusable UI components
-│   ├── Header.js         # AppBar with profile avatar
-│   ├── SideNav.js        # Drawer with navigation
-│   ├── Footer.js         # Footer with copyright
-│   ├── ProjectCard.js    # Card component for projects
-│   └── ContactForm.js    # Form with validation
-├── pages/                # Page components
-│   ├── Home.js           # Home page
-│   ├── Education.js      # Education details
-│   ├── Skills.js         # Skills showcase
-│   ├── Projects.js       # Projects showcase
-│   ├── Experience.js     # Work experience
-│   └── Contact.js        # Contact information and form
-├── services/             # API service functions
-│   ├── api.js            # Axios instance
-│   ├── educationService.js # Education API functions
-│   ├── skillService.js   # Skills API functions
-│   ├── projectService.js # Projects API functions
-│   └── experienceService.js # Experience API functions
-├── context/              # React contexts
-│   └── PageTitleContext.js # Context for page titles
-└── assets/               # Static assets
-    ├── images/           # Image files
-    └── styles/           # Component-specific CSS
-```
-
-### Backend (Node.js/Express)
-```
-portfolio-backend/
-│
-├── controllers/          # Request handlers
-│   ├── educationController.js
-│   ├── skillController.js
-│   ├── projectController.js
-│   └── experienceController.js
-│
-├── models/               # Mongoose schemas
-│   ├── Education.js
-│   ├── Skill.js
-│   ├── Project.js
-│   └── Experience.js
-│
-├── routes/               # API routes
-│   ├── educationRoutes.js
-│   ├── skillRoutes.js
-│   ├── projectRoutes.js
-│   └── experienceRoutes.js
-│
-├── config/
-│   └── db.js             # Database connection
-│
-├── .env                  # Environment variables
-├── server.js             # Entry point
-├── package.json
-└── README.md
-```
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v14 or later)
-- npm or yarn
-- MongoDB (local or Atlas)
-
-### Installation
-
-1. Clone the repository:
-```
-git clone https://github.com/yourusername/portfolio-website.git
-cd portfolio-website
-```
-
-2. Install frontend dependencies:
-```
-npm install
-```
-
-3. Install backend dependencies:
-```
+```bash
 cd portfolio-backend
 npm install
 ```
 
-4. Set up environment variables:
-   - Create a `.env` file in the frontend root with:
-     ```
-     REACT_APP_API_URL=http://localhost:5000
-     ```
-   - Create a `.env` file in the backend root with:
-     ```
-     PORT=5000
-     MONGO_URI=mongodb://localhost:27017/portfolio
-     ```
+Create `.env`:
 
-5. Start both servers:
-   - Use the provided batch script: `start-servers.bat`
-   - Or start them separately:
-     ```
-     # Backend
-     cd portfolio-backend
-     npm run dev
-     
-     # Frontend (in a new terminal)
-     cd ..
-     npm start
-     ```
+```env
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/portfolio
+```
 
-6. Open [http://localhost:3000](http://localhost:3000) to view the frontend in the browser.
-7. API endpoints are available at [http://localhost:5000/api](http://localhost:5000/api).
+Start the API:
 
-## API Endpoints
+```bash
+npm run dev
+```
 
-### Education
-- `GET /api/education` - Get all education records
-- `GET /api/education/:id` - Get a single education record
-- `POST /api/education` - Create a new education record
-- `PUT /api/education/:id` - Update an education record
-- `DELETE /api/education/:id` - Delete an education record
+The server runs on `http://localhost:5000` and exposes:
 
-### Skills
-- `GET /api/skills` - Get all skills
-- `GET /api/skills/:id` - Get a single skill
-- `POST /api/skills` - Create a new skill
-- `PUT /api/skills/:id` - Update a skill
-- `DELETE /api/skills/:id` - Delete a skill
+| Method | Route prefix | Content |
+| --- | --- | --- |
+| `GET/POST/PUT/DELETE` | `/api/projects` | Portfolio projects |
+| `GET/POST/PUT/DELETE` | `/api/skills` | Skill groups |
+| `GET/POST/PUT/DELETE` | `/api/experience` | Work experience |
+| `GET/POST/PUT/DELETE` | `/api/education` | Education history |
 
-### Projects
-- `GET /api/projects` - Get all projects
-- `GET /api/projects/:id` - Get a single project
-- `POST /api/projects` - Create a new project
-- `PUT /api/projects/:id` - Update a project
-- `DELETE /api/projects/:id` - Delete a project
+### 2. Frontend
 
-### Work Experience
-- `GET /api/experiences` - Get all work experiences
-- `GET /api/experiences/:id` - Get a single work experience
-- `POST /api/experiences` - Create a new work experience
-- `PUT /api/experiences/:id` - Update a work experience
-- `DELETE /api/experiences/:id` - Delete a work experience
+From the repository root:
 
-## Technologies Used
+```bash
+npm install
+```
 
-### Frontend
-- React 18
-- Material UI v5
-- React Router DOM v6
-- Axios for API requests
-- CSS for styling
-- Yup for form validation
+Create `.env`:
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB with Mongoose
-- CORS for cross-origin requests
-- Dotenv for environment variables
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
 
-## Best Practices Implemented
+Start the React app:
 
-- Functional components with hooks
-- CSS variables for theming
-- Responsive design using media queries
-- Lifting state up when needed
-- Semantic HTML structure
-- Component-specific CSS
-- Lazy loading for routes
+```bash
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+On Windows you can also run `start-servers.bat` to launch both processes together.
+
+## Project structure
+
+```text
+react-css-portfolio/
+├── src/
+│   ├── components/      # Header, SideNav, Footer, ProjectCard, ContactForum
+│   ├── context/         # PageTitleContext
+│   ├── pages/           # Home, Projects, Skills, Experience, Education, Contact
+│   ├── services/        # Axios API clients per resource
+│   └── App.js
+├── controllers/         # Root-level Express controllers
+├── models/
+├── routes/
+├── config/db.js
+├── server.js            # Root API entry (optional simplified backend)
+├── portfolio-backend/   # Full backend package with its own package.json
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   └── server.js
+├── start-servers.bat
+└── package.json
+```
+
+## Notes
+
+- There are two copies of the backend code: the top-level `server.js` + folders and the packaged `portfolio-backend/` service. The frontend calls whichever API is set in `REACT_APP_API_URL`; `portfolio-backend/` is the complete one and is the recommended choice.
+- Earlier docs referenced a `screenshots/` folder that is not tracked in the repository; the screenshots were removed from this README so there are no broken images.
+- Seed content through `POST` requests or directly in MongoDB before first run.
